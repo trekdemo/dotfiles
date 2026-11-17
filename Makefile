@@ -1,8 +1,8 @@
-.PHONY: default install link unlink ensure_brew brew_bundle_install help
+.PHONY: default install link unlink ensure_brew brew_bundle_install mise_install help
 
 default: help
 
-install: brew_bundle_install link
+install: brew_bundle_install link mise_install
 
 help:
 	@echo "Available targets:"
@@ -11,6 +11,7 @@ help:
 	@echo "  unlink               - Remove dotfile symlinks"
 	@echo "  ensure_brew          - Check if Homebrew is installed, install if missing"
 	@echo "  brew_bundle_install  - Install Homebrew packages from Brewfile"
+	@echo "  mise_install         - Install CLI tools and languages from ~/.config/mise/config.toml"
 
 link:
 	stow --adopt --target ~ home
@@ -28,3 +29,6 @@ ensure_brew:
 
 brew_bundle_install: ensure_brew
 	brew bundle install --file=./home/.Brewfile
+
+mise_install: link
+	mise install

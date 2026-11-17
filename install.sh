@@ -33,6 +33,7 @@ LINKS='
 .gitmessage
 .gitattributes
 .config/git
+.config/mise/config.toml
 .config/gh/config.yml
 .config/nvim
 .config/lazygit/config.yml
@@ -45,7 +46,9 @@ LINKS='
 .agents/skills
 '
 
-# Tools the linked configs need and the devpod image does not ship.
+# Tools the linked configs need and the devpod image does not ship. Their
+# versions come from the linked ~/.config/mise/config.toml; only this subset is
+# installed so the devpod skips compiling the languages listed there.
 # Already in the image: git gh zsh tmux fzf(0.44) fd ripgrep nvim herdr mise.
 TOOLS='starship zoxide eza bat fzf lazygit yazi hunk'
 
@@ -176,14 +179,14 @@ install_tools() {
   export MISE_YES=1
   failed=''
   for tool in $TOOLS; do
-    if mise use --global "$tool@latest" >/dev/null 2>&1; then
+    if mise install "$tool" >/dev/null 2>&1; then
       log "installed $tool ($(mise which "$tool" 2>/dev/null || echo 'via mise'))"
     else
       failed="$failed $tool"
     fi
   done
   if [ -n "$failed" ]; then
-    warn "mise could not install:$failed (retry with: mise use --global <tool>@latest)"
+    warn "mise could not install:$failed (retry with: mise install <tool>)"
   fi
 }
 

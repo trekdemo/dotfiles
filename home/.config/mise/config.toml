@@ -1,3 +1,37 @@
 [tools]
+# Languages
 node = "22.22.3"
 ruby = "latest"
+rust = "latest"
+go = "latest"
+
+# Shell and navigation
+starship = "latest"
+zoxide = "latest"
+eza = "latest"
+bat = "latest"
+fzf = "latest"
+yazi = "latest"
+ripgrep = "latest"
+
+# Git and terminal UIs
+gh = "latest"
+lazygit = "latest"
+lazydocker = "latest"
+hunk = "latest"
+glow = "latest"
+k9s = "latest"
+
+# Data wrangling
+jq = "latest"
+yq = "latest"
+
+# Editor and language servers
+neovim = "latest"
+tree-sitter = "latest"
+marksman = "latest"
+lua-language-server = "latest"
+"npm:yaml-language-server" = "latest"
+"npm:bash-language-server" = "latest"
+shellcheck = "latest"
+bats = "latest"
