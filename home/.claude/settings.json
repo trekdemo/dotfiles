@@ -62,6 +62,10 @@
   "syntaxHighlightingDisabled": false,
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "theme": "auto",
   "preferredNotifChannel": "kitty",
   "skipAutoPermissionPrompt": true
