@@ -42,7 +42,8 @@ bindkey '^[v' open-vim-here
 jump-to-folder() {
   local dir
   # Only cd when a project was picked; a cancelled fzf would otherwise run a bare `cd` to ~
-  dir=$(ls -rdt ~/projects/* | fzf --layout=reverse) && cd "$dir"
+  # One glob so the mtime sort (Om = oldest first) spans both roots; N skips missing/empty dirs
+  dir=$(print -rl -- ~/(projects|workspaces)/*(/NOm) | fzf --layout=reverse) && cd "$dir"
   zle reset-prompt
 }
 zle -N jump-to-folder
