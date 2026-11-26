@@ -47,7 +47,7 @@ LINKS='
 
 # Tools the linked configs need and the devpod image does not ship.
 # Already in the image: git gh zsh tmux fzf(0.44) fd ripgrep nvim herdr mise.
-TOOLS='starship zoxide eza bat fzf lazygit yazi hunk'
+TOOLS='starship zoxide eza bat fzf lazygit yazi hunk tree-sitter'
 
 log()  { printf '[dotfiles] %s\n' "$*"; }
 warn() { printf '[dotfiles] WARNING: %s\n' "$*" >&2; }

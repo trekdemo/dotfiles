@@ -1,6 +1,6 @@
 return {
   'romus204/tree-sitter-manager.nvim',
-  dependencies = {}, -- tree-sitter CLI must be installed system-wide
+  dependencies = {}, -- tree-sitter CLI is installed via mise (see install.sh TOOLS)
   config = function()
     require('tree-sitter-manager').setup {
       ensure_installed = {
