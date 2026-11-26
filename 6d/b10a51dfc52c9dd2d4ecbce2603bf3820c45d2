@@ -1,0 +1,19 @@
+home/.config/zsh/conf.d/__keybindings.zsh
+  s_736e4eadf5feb9::t_42c4e56be17fee 45-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6db10a51dfc52c9dd2d4ecbce2603bf3820c45d2",
+  "prompts": {},
+  "sessions": {
+    "s_736e4eadf5feb9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3604534-4ed8-49e2-8052-53c99d130763",
+        "model": "unknown"
+      },
+      "human_author": "Gergő Sulymosi <gergo.sulymosi@gmail.com>"
+    }
+  }
+}
