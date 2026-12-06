@@ -1,6 +1,10 @@
 {
-  "trustedtaps": [
-    "abue-ammar/tinycast",
-    "olets/tap"
+  "trustedformulae": [
+    "felixkratz/formulae/borders",
+    "olets/tap/zsh-abbr",
+    "qu8n/tap/mddog"
+  ],
+  "trustedcasks": [
+    "xykong/tap/flux-markdown"
   ]
 }

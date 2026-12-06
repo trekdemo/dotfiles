@@ -17,6 +17,10 @@ brew 'olets/tap/zsh-abbr'
 brew 'opencode'
 brew 'pi-coding-agent'
 
+# Markdown preview (GUI-like headings and mermaid)
+tap 'qu8n/tap'
+brew 'qu8n/tap/mddog'
+
 tap 'atlassian/homebrew-acli'
 brew 'acli'
 
