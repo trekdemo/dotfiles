@@ -7,7 +7,6 @@ brew 'entr'         # Run command on filechange
 brew 'git'
 brew 'git-lfs'
 brew 'ctags'
-brew 'ag'
 brew 'rsync'
 brew 'htop'
 brew 'httpie'
