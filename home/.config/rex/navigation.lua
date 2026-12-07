@@ -12,8 +12,6 @@ local terminal = require("lib.terminal")
 
 local M = {}
 
-M.directions = { h = "left", j = "down", k = "up", l = "right" }
-
 -- A key handler that moves focus towards `direction`, or sends ESC + `key`
 -- to Neovim.
 function M.move(key, direction)
