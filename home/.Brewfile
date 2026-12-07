@@ -31,7 +31,6 @@ cask 'kitty'
 cask 'ghostty'
 brew 'kubectx'
 # tap 'derailed/k9s'
-# cask 'google-cloud-sdk'
 cask 'raycast'
 
 # ------------------------------------------------------------------------------

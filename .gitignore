@@ -10,7 +10,6 @@
 /home/.config/fish/fishd.*
 /home/.config/fish/fisher-pkg/*
 /home/.config/fisher
-/home/.config/gcloud
 /home/.config/gh/hosts.yml
 /home/.config/gh/state.yml
 /home/.config/helm/repositories.*
