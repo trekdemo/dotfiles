@@ -13,7 +13,7 @@ By running the `make install`.
 ## Linux devcontainers and devpods
 
 macOS uses the Makefile above. Linux uses `install.sh`, which links a subset of
-the configs (zsh, git, gh, neovim, lazygit, herdr, hunk, yazi, and the Claude
+the configs (zsh, git, gh, neovim, lazygit, herdr, yazi, and the Claude
 agents/commands/skills), installs the tools they need through `mise`, and
 pre-installs the NeoVim plugins.
 

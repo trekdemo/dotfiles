@@ -114,8 +114,6 @@
     cmd = kitten diff $LOCAL $REMOTE
 [difftool "kitty.gui"]
     cmd = kitten diff $LOCAL $REMOTE
-[difftool "hunk"]
-	cmd = hunk difftool \"$LOCAL\" \"$REMOTE\" \"$MERGED\"
 
 [rebase]
   autoSquash = true

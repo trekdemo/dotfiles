@@ -18,7 +18,6 @@ ripgrep = "latest"
 gh = "latest"
 lazygit = "latest"
 lazydocker = "latest"
-hunk = "latest"
 glow = "latest"
 k9s = "latest"
 

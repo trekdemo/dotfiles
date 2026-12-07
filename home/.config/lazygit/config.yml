@@ -17,6 +17,4 @@ gui:
     - [commits, reflog]
     - [status]
 git:
-  diffRenderers:
-    - command: hunk pager --transparent-bg
   overrideGpg: true

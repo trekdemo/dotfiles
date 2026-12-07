@@ -22,8 +22,8 @@ SRC="$DOTFILES_DIR/home"
 BACKUP_DIR="$HOME/.local/state/dotfiles/backup-$(date +%Y%m%d%H%M%S)"
 
 # Paths relative to home/. Directories are linked whole. Where a tool keeps
-# runtime state next to its config (gh hosts.yml, lazygit state.yml, herdr and
-# hunk caches) only the config file is linked so that state stays out of the repo.
+# runtime state next to its config (gh hosts.yml, lazygit state.yml, herdr
+# caches) only the config file is linked so that state stays out of the repo.
 LINKS='
 .zshenv
 .zprofile
@@ -38,7 +38,6 @@ LINKS='
 .config/nvim
 .config/lazygit/config.yml
 .config/herdr/config.toml
-.config/hunk/config.toml
 .config/yazi
 .claude/agents
 .claude/commands
@@ -50,7 +49,7 @@ LINKS='
 # versions come from the linked ~/.config/mise/config.toml; only this subset is
 # installed so the devpod skips compiling the languages listed there.
 # Already in the image: git gh zsh tmux fzf(0.44) fd ripgrep nvim herdr mise.
-TOOLS='starship zoxide eza bat fzf lazygit yazi hunk'
+TOOLS='starship zoxide eza bat fzf lazygit yazi'
 
 log()  { printf '[dotfiles] %s\n' "$*"; }
 warn() { printf '[dotfiles] WARNING: %s\n' "$*" >&2; }
@@ -151,8 +150,6 @@ setup_gitconfig() {
 [credential]
 	helper =
 	helper = !gh auth git-credential
-[diff]
-	tool = hunk
 GITCFG
     log "wrote linux overrides to ~/.local/gitconfig"
   fi
