@@ -142,7 +142,7 @@ setup_gitconfig() {
   if ! grep -qsF -- "$marker" "$local_cfg"; then
     mkdir -p "$HOME/.local"
     cat >> "$local_cfg" <<'GITCFG'
-# dotfiles/install.sh: linux overrides (no GPG key, no macOS keychain, no kitty)
+# dotfiles/install.sh: linux overrides (no GPG key, no macOS keychain)
 [commit]
 	gpgsign = false
 [gpg]
