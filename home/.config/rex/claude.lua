@@ -1,17 +1,21 @@
--- Claude sessions as cards: fixed-width floating panes that stack to the
--- right, each overlapping the one before.
+-- Claude sessions in a split beside the focused pane, along whichever side
+-- of it is longer.
 
 ---@diagnostic disable: undefined-global
 
-local floating = require("lib.floating")
-local layout = require("lib.layout")
+local terminal = require("lib.terminal")
 
-local card = {
-	label = "Claude",
-	columns = 100, -- width of each card, in terminal columns
-	step = 5, -- how far each new card sits right of the last, in columns
-	height = 0.9, -- fraction of the window's height
-}
+local label = "Claude"
+
+-- 'horizontal' (side by side) when the pane is wider than it is tall,
+-- 'vertical' (one above the other) otherwise. Compared in pixels, since a
+-- cell is roughly twice as tall as it is wide.
+local function best_fit_direction(block_id)
+	local size = terminal.size(block_id)
+	local width = size.columns * size.cell_width_px
+	local height = size.rows * size.cell_height_px
+	return width >= height and "horizontal" or "vertical"
+end
 
 rex.action({
 	name = "new_claude_session",
@@ -22,9 +26,19 @@ rex.action({
 		-- environment.
 		local command = { "zsh", "-lic", 'exec claude "$@"', "claude" }
 
-		local view = rex.session.view({ session_id = ctx.session_id })
-		local window_id, bounds = layout.stacked_bounds(ctx, view, card)
-
-		floating.open(ctx, { command = command, label = card.label, bounds = bounds, window_id = window_id })
+		rex.session.new_split({
+			session_id = ctx.session_id,
+			anchor_id = ctx.block_id,
+			direction = best_fit_direction(ctx.block_id),
+			side = "after",
+			layout = {
+				block = {
+					flavor = terminal.shell_flavor,
+					label = label,
+					options = { command = command, cwd = terminal.cwd(ctx.block_id) },
+				},
+			},
+			focus = true,
+		})
 	end,
 })
