@@ -6,7 +6,7 @@ install: brew_bundle_install link mise_install
 
 help:
 	@echo "Available targets:"
-	@echo "  install              - Run link, brew_bundle_install, and install_tmux_plugins"
+	@echo "  install              - Run brew_bundle_install, link, and mise_install"
 	@echo "  link                 - Symlink dotfiles using stow (--adopt mode)"
 	@echo "  unlink               - Remove dotfile symlinks"
 	@echo "  ensure_brew          - Check if Homebrew is installed, install if missing"

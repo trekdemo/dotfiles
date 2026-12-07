@@ -27,12 +27,10 @@
 /home/.config/telepresence
 /home/.config/yarn/global
 /home/.config/exercism/user.json
-/home/.tmux/plugins/*
 /home/.config/*-copilot/*
 /home/bin/brian
 /home/bin/cw
 /terminfo/.terminfo/*
-^/home/.tmux/plugins/tpm
 /home/.config/codeclimate
 /home/.config/op
 /home/.httpie/version_info.json
