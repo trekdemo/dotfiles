@@ -34,7 +34,6 @@
 /home/.config/codeclimate
 /home/.config/op
 /home/.httpie/version_info.json
-/home/.config/nvm
 
 # OpenLogi - https://openlogi.org
 /home/.config/openlogi/*
