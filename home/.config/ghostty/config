@@ -26,7 +26,6 @@ window-padding-y = 14
 background-opacity = 0.95
 background-blur-radius = 15
 
-custom-shader = ~/.config/ghostty/shaders/cursor_tail.glsl
 
 # ---------------------------------------------------------------------
 # OS/Shell integration
