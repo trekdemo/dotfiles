@@ -47,10 +47,6 @@ auth.json
 /home/.config/opencode/herdr-tui-session.js
 /home/.config/opencode/plugins/herdr-agent-state.js
 
-# Only keep the settings file
-/home/.config/zed/*
-!/home/.config/zed/settings.json
-
 # Only keep the config file
 /home/.config/pgcli/*
 !/home/.config/pgcli/config
