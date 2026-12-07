@@ -38,7 +38,6 @@ telepresence.log
 .yardoc/
 
 .aider.*
-codebook.toml
 .obsidian/*
 
 # Crush AI assistant directory

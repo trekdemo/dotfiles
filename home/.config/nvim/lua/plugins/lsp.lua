@@ -56,7 +56,6 @@ return { -- LSP Configuration & Plugins
     })
 
     vim.lsp.enable 'marksman'    -- brew install marksman
-    vim.lsp.enable 'codebook'
     vim.lsp.enable 'dockerls'    -- go install github.com/docker/docker-language-server/cmd/docker-language-server@latest
     vim.lsp.enable 'html'
     vim.lsp.enable 'vtsls'       -- npm install -g @vtsls/language-server
