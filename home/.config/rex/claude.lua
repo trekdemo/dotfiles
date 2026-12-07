@@ -17,24 +17,10 @@ rex.action({
 	name = "new_claude_session",
 	title = "New Claude session",
 	run = function(ctx)
-		local prompt = rex.ui.input({
-			title = "prompt>",
-			placeholder = "Build...",
-			value = "",
-			confirm = "Launch Claude",
-		})
-		if prompt == nil then
-			return
-		end
-
 		-- ~/.local/bin (where claude lives) is only added to PATH in .zshrc,
 		-- so run it through an interactive login shell to get the full
-		-- environment. The prompt goes in as "$1", not spliced into the
-		-- script, so it needs no quoting.
+		-- environment.
 		local command = { "zsh", "-lic", 'exec claude "$@"', "claude" }
-		if prompt ~= "" then
-			table.insert(command, prompt)
-		end
 
 		local view = rex.session.view({ session_id = ctx.session_id })
 		local window_id, bounds = layout.stacked_bounds(ctx, view, card)
