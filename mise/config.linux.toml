@@ -1,6 +1,8 @@
 [tools]
 # eza's registry backend differs per OS; on macOS it comes from brew.
 "aqua:eza-community/eza" = "latest"
+# Releases from 0.26 on need glibc 2.39; Debian bookworm / Pi OS ship 2.36.
+tree-sitter = "0.25"
 
 [dotfiles]
 "~/.config/git/os" = "~/.dotfiles/git/linux"
