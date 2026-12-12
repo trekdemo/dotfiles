@@ -21,6 +21,7 @@ fzf = "latest"
 yazi = "latest"
 ripgrep = "latest"
 fd = "latest"
+"github:qu8n/mddog" = "latest" # `mdd`: Markdown preview with mermaid
 
 # Git and terminal UIs
 gh = "latest"
@@ -68,6 +69,7 @@ bats = "latest"
 "~/.config/lazydocker" = "~/.dotfiles/lazydocker"
 "~/.config/gh-dash" = "~/.dotfiles/gh-dash"
 "~/.config/pgcli" = "~/.dotfiles/pgcli"
+"~/.config/mddog" = "~/.dotfiles/mddog"
 "~/.config/ctags" = "~/.dotfiles/ctags" # universal-ctags reads ~/.config/ctags/*.ctags
 "~/.config/starship.toml" = "~/.dotfiles/starship.toml"
 "~/bin" = "~/.dotfiles/bin"

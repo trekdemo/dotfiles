@@ -24,6 +24,8 @@ check "gem reads the repo gemrc"           'zsh -c "gem env" | grep -q "concurre
 check "psql reads the repo psqlrc"         '[ "$(readlink ~/.psqlrc)" = "$HOME/.dotfiles/psql/psqlrc" ]'
 check "ctags accepts the repo options"     '(cd "$(mktemp -d)" && printf "class Foo::Bar\nend\n" > a.rb && [ -z "$(ctags -R . 2>&1)" ] && grep -q "Foo::Bar" tags)'
 check "pgcli installed"                    'command -v pgcli'
+check "mdd installed"                      'zsh -c "mdd --version"'
+check "~/.config/mddog links into the repo" '[ "$(readlink ~/.config/mddog)" = "$HOME/.dotfiles/mddog" ]'
 check "gh-dash installed"                  'zsh -c "gh extension list" | grep -q gh-dash'
 check "claude settings.json is a file"    '[ -f ~/.claude/settings.json ] && [ ! -L ~/.claude/settings.json ]'
 check "checkout clean after bootstrap"     '[ -z "$(git -C ~/.dotfiles status --porcelain)" ]'

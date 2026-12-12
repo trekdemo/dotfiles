@@ -1,7 +1,6 @@
 [dotfiles]
 "~/.config/git/os" = "~/.dotfiles/git/macos"
 "~/.config/openlogi" = "~/.dotfiles/openlogi"
-"~/.config/mddog" = "~/.dotfiles/mddog"
 
 [bootstrap.hooks.pre-packages]
 description = "install Homebrew if missing"
@@ -10,7 +9,6 @@ run = '[ -x /opt/homebrew/bin/brew ] || NONINTERACTIVE=1 /bin/bash -c "$(curl -f
 [bootstrap.packages]
 "brew:eza" = "latest" # mise has no macOS eza binary; Linux gets it in config.linux.toml
 "brew:imagemagick" = "latest"
-"brew:qu8n/tap/mddog" = "latest" # Markdown preview with mermaid
 "brew:pi-coding-agent" = "latest"
 "brew-cask:gpg-suite" = "latest"
 "brew-cask:ghostty" = "latest"

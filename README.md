@@ -30,7 +30,7 @@ mise/         config.toml         tools, dotfiles, packages, repos, login shell,
 zsh/          ZDOTDIR; ~/.zshenv (written by mise) points zsh here
 git/          config; macos / linux, included as ~/.config/git/os
 nvim/ lazygit/ gh/ gh-dash/ ghostty/ kitty/ bat/ yazi/ rex/ lazydocker/ pgcli/ ctags/
-openlogi/ mddog/ starship.toml   (openlogi, mddog: macOS only)
+openlogi/ mddog/ starship.toml   (openlogi: macOS only)
 gem/ psql/    single files: ~/.config/gem/gemrc, ~/.psqlrc
 rails-templates/  not linked; `rails new app -m ~/.dotfiles/rails-templates/<file>.rb`
 agents/       AGENTS.md and skills/, shared by every agent (~/.agents, ~/.claude)
