@@ -1,0 +1,3 @@
+# Language module: loaded only on machines that select "rust" (see README).
+[tools]
+rust = "latest"

@@ -9,7 +9,8 @@ tree-sitter = "0.25"
 
 [bootstrap.packages]
 zsh = "latest" # macOS ships it; brew's would not be in /etc/shells
-# Build deps for ruby, which mise compiles on Linux.
+# Build deps for ruby, which mise compiles on Linux. Installed even without
+# the ruby module, since native gems need them too.
 build-tools = { names = { apt = "build-essential", dnf = "gcc-c++", pacman = "base-devel" } }
 openssl-dev = { names = { apt = "libssl-dev", dnf = "openssl-devel", pacman = "openssl" } }
 libyaml-dev = { names = { apt = "libyaml-dev", dnf = "libyaml-devel", pacman = "libyaml" } }

@@ -5,6 +5,7 @@
 #   test/linux            bootstrap, then an interactive zsh
 #   test/linux --check    bootstrap, then the smoke checks (for CI or scripts)
 #   test/linux --fresh    also forget the cached tool installs
+#   test/linux --languages ruby,go   also load those language modules
 #
 # Installed tools live in the dotfiles-test-mise volume, so only the first run
 # downloads them. Everything else starts from scratch each time.
@@ -12,11 +13,14 @@ set -eu
 repo=$(cd "$(dirname "$0")/.." && pwd)
 
 mode=
-for arg; do
+languages=
+while [ $# -gt 0 ]; do
+  arg=$1; shift
   case $arg in
+    --languages) languages=${1:?--languages needs a list, e.g. ruby,go}; shift ;;
     --fresh) docker volume rm -f dotfiles-test-mise >/dev/null ;;
     --check) mode=--check ;;
-    *) echo "usage: test/linux [--check] [--fresh]" >&2; exit 2 ;;
+    *) echo "usage: test/linux [--check] [--fresh] [--languages ruby,go]" >&2; exit 2 ;;
   esac
 done
 
@@ -34,6 +38,7 @@ docker build -q -t dotfiles-test "$repo/test" >/dev/null
 # The snapshot is copied in rather than mounted: colima only shares $HOME.
 tty=; attach=-a; [ -t 0 ] && tty=-it attach=-ai
 container=$(docker create $tty --hostname dotfiles-test \
+  -e LANGUAGES="$languages" \
   -e GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}" \
   -v dotfiles-test-mise:/home/dev/.local/share/mise \
   dotfiles-test $mode)

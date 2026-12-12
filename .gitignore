@@ -17,3 +17,5 @@
 # openlogi keeps locks, sockets and backups next to its config
 /openlogi/*
 !/openlogi/config.toml
+# Per-machine choices, e.g. which language modules to load
+/mise/*.local.toml

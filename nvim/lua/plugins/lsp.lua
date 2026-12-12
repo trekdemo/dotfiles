@@ -68,11 +68,13 @@ return { -- LSP Configuration & Plugins
     vim.lsp.enable 'lua_ls'
     vim.lsp.enable 'herb_ls'
     vim.lsp.enable 'pyright'
-    -- gopls and ruby-lsp need their language's toolchain, which devpods may not have.
-    if vim.fn.executable 'go' == 1 then
+    -- gopls and ruby-lsp need their language's toolchain, which machines without
+    -- the go or ruby module may not have.
+    local runtime = require 'custom.runtime'
+    if runtime.available('go', { 'version' }) then
       vim.lsp.enable 'gopls'
     end
-    if vim.fn.executable 'ruby' == 1 then
+    if runtime.available('ruby', { '-v' }) then
       -- Do this to debug https://lsp-devtools.readthedocs.io/en/latest/lsp-devtools/guide/getting-started.html
       -- vim.lsp.config('ruby_lsp', { cmd = { 'lsp-devtools', 'agent', '--', 'ruby-lsp' } })
       vim.lsp.enable 'ruby_lsp' -- the ruby-lsp-rails and ruby-lsp-rspec add-ons come from each project's bundle

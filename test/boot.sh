@@ -10,7 +10,7 @@ sudo chown -R dev: /src
 
 # --skip user: chsh asks for a password, and dev has none (zsh is started
 # below instead).
-~/.local/bin/mise bootstrap --from file:///src --from-dir ~/.dotfiles --config-dir mise --skip user --yes
+~/.local/bin/mise ${LANGUAGES:+-E "$LANGUAGES"} bootstrap --from file:///src --from-dir ~/.dotfiles --config-dir mise --skip user --yes
 status=$?
 [ $status -eq 0 ] || echo "bootstrap failed (exit $status)"
 

@@ -7,11 +7,9 @@
 # entries would then see a "new" source and drop their links.
 
 [tools]
-# Languages
+# Languages are opt-in per machine: see the config.<language>.toml modules.
+# node stays here, because the npm: language servers and `npx skills` run on it.
 node = "22"
-ruby = "latest"
-rust = "latest"
-go = "latest"
 
 # Shell and navigation
 starship = "latest"
@@ -44,13 +42,7 @@ lua-language-server = "latest"
 "npm:yaml-language-server" = "latest"
 "npm:bash-language-server" = "latest"
 "npm:vscode-langservers-extracted" = "latest" # json, html, css
-"npm:@vtsls/language-server" = "latest"
-"npm:@tailwindcss/language-server" = "latest"
 "npm:dockerfile-language-server-nodejs" = "latest"
-"npm:pyright" = "latest"
-"npm:@herb-tools/language-server" = "latest"
-"gem:ruby-lsp" = "0.26" # "latest" picks 0.27 betas
-"go:golang.org/x/tools/gopls" = "latest"
 shellcheck = "latest"
 bats = "latest"
 
@@ -122,8 +114,11 @@ universal-ctags = { names = { dnf = "ctags", pacman = "ctags" } }
 login_shell = "zsh"
 
 [tasks.bootstrap]
-description = "Install missing Neovim plugins, gh extensions and third-party agent skills"
+description = "Save the language selection, install missing Neovim plugins, gh extensions and third-party agent skills"
 run = [
+  # `mise -E ruby,go bootstrap` picks language modules for this run; keep the
+  # choice so plain `mise bootstrap` and every shell load the same ones.
+  '''[ -z "${MISE_ENV:-}" ] || printf '# Language modules for this machine (written by mise -E ... bootstrap)\nenv = ["%s"]\n' "$(printf %s "$MISE_ENV" | sed 's/,/", "/g')" > ~/.config/mise/miserc.local.toml''',
   # tree-sitter-manager builds parsers async at startup; +qa would cut the slow ones off.
   "nvim --headless '+Lazy! install' '+TSInstallSync sql vim' +qa",
   # gh needs a login to install extensions; on a fresh machine this waits for `gh auth login`.

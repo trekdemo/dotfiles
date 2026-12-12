@@ -13,6 +13,12 @@ Then open a new terminal. Notes:
 - **Passwordless accounts** (containers, devpods): add `--skip user`, because
   `chsh` asks for a password and a failing step stops the run.
 - **Preview:** add `--dry-run` to see what would change.
+- **Languages are opt-in:** the base install has every tool, but no language
+  runtimes. Pick them with `-E`, e.g. `~/.local/bin/mise -E ruby,go bootstrap …`.
+  Modules: `ruby`, `go`, `rust`, `typescript`, `python` (`mise/config.<name>.toml`).
+  The choice is saved to `~/.config/mise/miserc.local.toml`, so later
+  `mise bootstrap` runs keep it; run `mise -E … bootstrap` again to change it.
+  Skip a language whose runtime the server's own mise config already provides.
 
 ## How it works
 
@@ -26,6 +32,7 @@ packages and everything else a machine needs.
 mise/         config.toml         tools, dotfiles, packages, repos, login shell, bootstrap task
               config.macos.toml   Homebrew formulae and casks, macOS-only links
               config.linux.toml   apt/dnf/pacman packages, Linux-only links
+              config.<lang>.toml  opt-in language modules: runtime + language server
               miserc.toml         auto_env = true: loads config.<os>.toml on that OS
 zsh/          ZDOTDIR; ~/.zshenv (written by mise) points zsh here
 git/          config; macos / linux, included as ~/.config/git/os
@@ -55,7 +62,7 @@ task are the exception: they run every time, so they are idempotent.
 | 3 | **repos** | clone `zsh-abbr` to `~/.local/share/zsh-abbr` |
 | 4 | **dotfiles** | the `[dotfiles]` links, `~/.zshenv`, `~/.claude/settings.json` (a copy) |
 | 5 | **user** | login shell: zsh |
-| 6 | **tools** | everything in `[tools]`: languages, CLIs, language servers |
+| 6 | **tools** | everything in `[tools]`: CLIs, language servers, the selected languages |
 | 7 | **task** | `[tasks.bootstrap]`: install Neovim plugins and tree-sitter parsers, the `gh dash` extension (needs `gh auth login`), `npx skills add` third-party skills, `rex skill setup` |
 
 Unused phases (services, macOS defaults, systemd, …) are skipped. Hooks run in
@@ -106,6 +113,7 @@ Third-party skills go into the `npx skills add` line of `[tasks.bootstrap]`.
 test/linux           # Ubuntu + this working tree (uncommitted changes too) → zsh
 test/linux --check   # same bootstrap, then smoke checks instead of a shell
 test/linux --fresh   # forget the cached tool installs first
+test/linux --languages ruby,go   # also load those language modules
 ```
 
 `test/linux` copies a snapshot of the working tree into a bare Ubuntu container

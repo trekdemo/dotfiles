@@ -1,0 +1,4 @@
+# Language module: loaded only on machines that select "go" (see README).
+[tools]
+go = "latest"
+"go:golang.org/x/tools/gopls" = "latest"

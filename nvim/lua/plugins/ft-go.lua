@@ -20,9 +20,10 @@ return {
       -- other options
     }
   end,
-  -- go.nvim and its build step need the go toolchain, which devpods don't have.
+  -- go.nvim and its build step need the go toolchain, which machines without
+  -- the go module don't have.
   cond = function()
-    return vim.fn.executable 'go' == 1
+    return require('custom.runtime').available('go', { 'version' })
   end,
   event = { 'CmdlineEnter' },
   ft = { 'go', 'gomod' },

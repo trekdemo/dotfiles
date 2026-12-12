@@ -1,0 +1,5 @@
+# Language module: loaded only on machines that select "python" (see README).
+# Only the language server: python itself usually comes from the system or
+# from each project's mise.toml.
+[tools]
+"npm:pyright" = "latest"

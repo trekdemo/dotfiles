@@ -1,0 +1,5 @@
+# Language module: loaded only on machines that select "typescript" (see README).
+# node itself is in config.toml: every machine needs it.
+[tools]
+"npm:@vtsls/language-server" = "latest"
+"npm:@tailwindcss/language-server" = "latest"

@@ -1,0 +1,7 @@
+# Language module: loaded only on machines that select "ruby" (see README).
+# The Linux build deps for compiling ruby stay in config.linux.toml: their
+# package names have no Homebrew equivalent.
+[tools]
+ruby = "latest"
+"gem:ruby-lsp" = "0.26" # "latest" picks 0.27 betas
+"npm:@herb-tools/language-server" = "latest" # ERB
