@@ -1,0 +1,16 @@
+[tools]
+# eza's registry backend differs per OS; on macOS it comes from brew.
+"aqua:eza-community/eza" = "latest"
+
+[dotfiles]
+"~/.config/git/os" = "~/.dotfiles/git/linux"
+
+[bootstrap.packages]
+zsh = "latest" # macOS ships it; brew's would not be in /etc/shells
+# Build deps for ruby, which mise compiles on Linux.
+build-tools = { names = { apt = "build-essential", dnf = "gcc-c++", pacman = "base-devel" } }
+openssl-dev = { names = { apt = "libssl-dev", dnf = "openssl-devel", pacman = "openssl" } }
+libyaml-dev = { names = { apt = "libyaml-dev", dnf = "libyaml-devel", pacman = "libyaml" } }
+libffi-dev = { names = { apt = "libffi-dev", dnf = "libffi-devel", pacman = "libffi" } }
+zlib-dev = { names = { apt = "zlib1g-dev", dnf = "zlib-devel", pacman = "zlib" } }
+unzip = "latest"

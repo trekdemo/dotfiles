@@ -1,0 +1,54 @@
+tags*
+.tags
+gems.tags
+.bundle/
+.vscode/
+node_modules/
+.projections.json
+
+.gitver
+/.vim
+
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+
+# Thumbnails
+._*
+
+# Files that might appear on external disk
+.Spotlight-V100
+.Trashes
+
+.rspec-local
+Procfile.local
+.DS_Store
+.tern-port
+/.ccls
+/.ccls-cache
+telepresence.log
+# Solargraph configuration and helpers
+# https://solargraph.org/guides/rails
+/.solargraph.yml
+/bin/solargraph
+/config/definitions.rb
+.ruby-lsp
+.yardoc/
+
+.aider.*
+.obsidian/*
+
+# Crush AI assistant directory
+.crush/
+CRUSH.md
+MYTODO.md
+.nvim.lua
+tasks/*.md
+
+# Claude Code
+**/.claude/settings.local.json
+_agentic_plans/
+
+.playwright-cli/*

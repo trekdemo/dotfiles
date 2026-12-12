@@ -1,0 +1,25 @@
+[dotfiles]
+"~/.config/git/os" = "~/.dotfiles/git/macos"
+"~/.config/openlogi" = "~/.dotfiles/openlogi"
+
+[bootstrap.hooks.pre-packages]
+description = "install Homebrew if missing"
+run = '[ -x /opt/homebrew/bin/brew ] || NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
+
+[bootstrap.packages]
+"brew:eza" = "latest" # mise has no macOS eza binary; Linux gets it in config.linux.toml
+"brew:imagemagick" = "latest"
+"brew:olets/tap/zsh-abbr" = "latest"
+"brew:qu8n/tap/mddog" = "latest" # Markdown preview with mermaid
+"brew:pi-coding-agent" = "latest"
+"brew:pinentry-mac" = "latest" # gpg-agent pinentry for commit signing
+"brew-cask:gpg-suite" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:kitty" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:font-victor-mono-nerd-font" = "latest"
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+"brew-cask:neovide-app" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:openlogi" = "latest"
+"brew-cask:xykong/tap/flux-markdown" = "latest" # Markdown QuickLook

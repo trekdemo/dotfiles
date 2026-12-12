@@ -1,0 +1,3 @@
+# Load config.macos.toml / config.linux.toml on the matching OS. Must live in
+# miserc.toml: auto_env has no effect in config.toml (default on from 2027.6).
+auto_env = true

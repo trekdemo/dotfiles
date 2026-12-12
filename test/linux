@@ -1,0 +1,42 @@
+#!/bin/sh
+# Boot an Ubuntu container bootstrapped from this working tree, uncommitted
+# changes included, and open zsh in it.
+#
+#   test/linux            bootstrap, then an interactive zsh
+#   test/linux --check    bootstrap, then the smoke checks (for CI or scripts)
+#   test/linux --fresh    also forget the cached tool installs
+#
+# Installed tools live in the dotfiles-test-mise volume, so only the first run
+# downloads them. Everything else starts from scratch each time.
+set -eu
+repo=$(cd "$(dirname "$0")/.." && pwd)
+
+mode=
+for arg; do
+  case $arg in
+    --fresh) docker volume rm -f dotfiles-test-mise >/dev/null ;;
+    --check) mode=--check ;;
+    *) echo "usage: test/linux [--check] [--fresh]" >&2; exit 2 ;;
+  esac
+done
+
+# mise bootstrap --from clones a git URL, so commit a snapshot of the working
+# tree (minus ignored files) into a throwaway repo.
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+(cd "$repo" && git ls-files -z --cached --others --exclude-standard | tar --null -T - -cf -) | tar -C "$snapshot" -xf -
+git -C "$snapshot" init -q
+git -C "$snapshot" add -A
+git -C "$snapshot" -c commit.gpgsign=false -c user.name=test -c user.email=test@localhost commit -qm snapshot
+
+docker build -q -t dotfiles-test "$repo/test" >/dev/null
+
+# The snapshot is copied in rather than mounted: colima only shares $HOME.
+tty=; attach=-a; [ -t 0 ] && tty=-it attach=-ai
+container=$(docker create $tty --hostname dotfiles-test \
+  -e GITHUB_TOKEN="${GITHUB_TOKEN:-$(gh auth token 2>/dev/null || true)}" \
+  -v dotfiles-test-mise:/home/dev/.local/share/mise \
+  dotfiles-test $mode)
+docker cp "$snapshot" "$container:/src"
+trap 'rm -rf "$snapshot"; docker rm -f "$container" >/dev/null' EXIT
+docker start $attach "$container"

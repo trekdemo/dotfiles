@@ -1,0 +1,50 @@
+# Get editor completions based on the config schema
+# "$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+$username\
+$hostname\
+$line_break\
+$directory\
+$git_status\
+$git_branch\
+$line_break\
+$character"""
+
+[hostname]
+ssh_only = false
+format = "[$ssh_symbol$hostname]($style) in "
+
+[directory]
+format = "[$read_only]($read_only_style)[ ](bold bright-cyan)[$path]($style) "
+style = "bold cyan"
+read_only = " "
+read_only_style = "bold yellow"
+
+[git_branch]
+format = "[$symbol$branch(:$remote_branch)]($style) "
+style = "italic bright-gray"
+symbol = ""
+# symbol = " "
+
+[git_status]
+format = '[ ](red)[$all_status$ahead_behind]($style)'
+style = ""
+conflicted = "[ ](red)"
+untracked = "[ ](bright-green)"
+modified = "[ ](yellow)"
+staged = "[ ](green)"
+renamed = "[ ](purple)"
+deleted = "[ ](red)"
+stashed = "[ ](gray)"
+ahead = "[ ](green)"
+behind = "[ ](red)"
+diverged = "[ ](red)"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
+
+[character]
+success_symbol = "[ ](green)"
+error_symbol = "[ ](red)"

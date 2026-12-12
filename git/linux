@@ -1,0 +1,6 @@
+# No GPG key on Linux boxes; authenticate to GitHub through gh.
+[credential "https://github.com"]
+  helper =
+  helper = !gh auth git-credential
+
+# vim: set filetype=gitconfig:

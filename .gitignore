@@ -1,0 +1,15 @@
+.DS_Store
+# Runtime state that tools write into their (linked) config dirs
+/zsh/.zcompdump*
+/zsh/.zsh_history
+/zsh/.zsh_sessions/
+/gh/hosts.yml
+/gh/state.yml
+/lazygit/state.yml
+/lazygit/github_pull_requests.json
+/nvim/lazy-lock.json
+/nvim/.netrwhist
+/nvim/spell/*.add.spl
+# openlogi keeps locks, sockets and backups next to its config
+/openlogi/*
+!/openlogi/config.toml

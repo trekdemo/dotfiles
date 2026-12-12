@@ -1,0 +1,121 @@
+# Global mise config. `mise bootstrap --from <repo> --from-dir ~/.dotfiles
+# --config-dir mise` links ~/.config/mise here.
+#
+# Dotfile sources are absolute, so the checkout must live at ~/.dotfiles.
+# mise resolves relative ones from the path it loaded this file through
+# (~/.dotfiles/mise on the first run, ~/.config/mise after), and symlink-each
+# entries would then see a "new" source and drop their links.
+
+[tools]
+# Languages
+node = "22"
+ruby = "latest"
+rust = "latest"
+go = "latest"
+
+# Shell and navigation
+starship = "latest"
+zoxide = "latest"
+bat = "latest"
+fzf = "latest"
+yazi = "latest"
+ripgrep = "latest"
+fd = "latest"
+
+# Git and terminal UIs
+gh = "latest"
+git-lfs = "latest"
+lazygit = "latest"
+lazydocker = "latest"
+k9s = "latest"
+kubectx = "latest"
+acli = "latest"
+
+# Data wrangling
+jq = "latest"
+yq = "latest"
+
+# Editor and language servers
+neovim = "latest"
+tree-sitter = "latest"
+marksman = "latest"
+lua-language-server = "latest"
+"npm:yaml-language-server" = "latest"
+"npm:bash-language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest" # json, html, css
+"npm:@vtsls/language-server" = "latest"
+"npm:@tailwindcss/language-server" = "latest"
+"npm:dockerfile-language-server-nodejs" = "latest"
+"npm:pyright" = "latest"
+"npm:@herb-tools/language-server" = "latest"
+"gem:ruby-lsp" = "0.26" # "latest" picks 0.27 betas
+"go:golang.org/x/tools/gopls" = "latest"
+shellcheck = "latest"
+bats = "latest"
+
+# One link per tool directory, so files a tool creates also land in the repo.
+# (symlink-each would link file by file and leave new files outside it.)
+[dotfiles]
+"~/.config/nvim" = "~/.dotfiles/nvim"
+"~/.config/zsh" = "~/.dotfiles/zsh"
+"~/.config/lazygit" = "~/.dotfiles/lazygit"
+"~/.config/gh" = "~/.dotfiles/gh"
+"~/.config/ghostty" = "~/.dotfiles/ghostty"
+"~/.config/bat" = "~/.dotfiles/bat"
+"~/.config/yazi" = "~/.dotfiles/yazi"
+"~/.config/rex" = "~/.dotfiles/rex"
+"~/.config/starship.toml" = "~/.dotfiles/starship.toml"
+"~/bin" = "~/.dotfiles/bin"
+# File by file, so config.<os>.toml can add ~/.config/git/os (see git/config).
+"~/.config/git" = { source = "~/.dotfiles/git", mode = "symlink-each", exclude = ["macos", "linux"] }
+
+# zsh reads ~/.zshenv before it knows about ZDOTDIR; everything else is in zsh/.
+"~/.zshenv".content = '''
+export XDG_CONFIG_HOME="$HOME/.config"
+export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+source "$ZDOTDIR/.zshenv"
+'''
+
+# Agents: one shared AGENTS.md and skill set. Skills are linked file by file so
+# ~/.agents/skills and ~/.claude/skills stay real directories that `npx skills`,
+# plugins and `rex skill setup` can add their own skills to.
+"~/.agents/AGENTS.md" = "~/.dotfiles/agents/AGENTS.md"
+"~/.agents/skills" = { source = "~/.dotfiles/agents/skills", mode = "symlink-each" }
+"~/.claude/CLAUDE.md" = "~/.dotfiles/agents/AGENTS.md"
+"~/.claude/skills" = { source = "~/.dotfiles/agents/skills", mode = "symlink-each" }
+"~/.claude/agents" = "~/.dotfiles/agents/claude/agents"
+"~/.claude/commands" = "~/.dotfiles/agents/claude/commands"
+"~/.claude/hooks" = "~/.dotfiles/agents/claude/hooks"
+# A real file, not a link: Claude Code saves it by rename, which would replace
+# a symlink. When Claude changes it, `mise dot diff` shows the change and apply
+# refuses to overwrite it; `mise dot add ~/.claude/settings.json` keeps it.
+"~/.claude/settings.json" = { source = "~/.dotfiles/agents/claude/settings.json", mode = "copy" }
+
+[bootstrap.packages]
+# What mise's [tools] can't install. Unprefixed: brew on macOS, the distro's
+# package manager on Linux.
+git = "latest"
+entr = "latest"
+htop = "latest"
+rsync = "latest"
+httpie = "latest"
+ctags = { names = { brew = "universal-ctags", apt = "universal-ctags", dnf = "ctags", pacman = "ctags" } }
+
+[bootstrap.repos]
+"~/.local/share/zsh-abbr" = { url = "https://github.com/olets/zsh-abbr.git", ref = "main", submodules = true }
+
+# No [bootstrap.mise_shell_activate]: it writes ~/.zshrc and ~/.zprofile, which
+# zsh skips once ZDOTDIR is set. zsh/conf.d/mise.zsh activates mise instead.
+
+[bootstrap.user]
+login_shell = "zsh"
+
+[tasks.bootstrap]
+description = "Install missing Neovim plugins and install third-party agent skills"
+run = [
+  # tree-sitter-manager builds parsers async at startup; +qa would cut the slow ones off.
+  "nvim --headless '+Lazy! install' '+TSInstallSync sql vim' +qa",
+  # `skills add` silently skips names the repo no longer has; check its summary.
+  "npx -y skills add mattpocock/skills --skill grill-me --skill handoff --skill tdd --skill improve-codebase-architecture -g -a claude-code -y",
+  "if command -v rex >/dev/null; then rex skill setup; fi",
+]

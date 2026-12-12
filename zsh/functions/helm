@@ -1,0 +1,8 @@
+#!/bin/zsh
+
+if (( $+commands[helm] )); then
+  unfunction "helm"
+  source <(helm completion zsh)
+
+  \helm "$@"
+fi
