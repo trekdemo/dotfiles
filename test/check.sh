@@ -19,6 +19,12 @@ check "nvim plugins installed"             '[ -d ~/.local/share/nvim/lazy/lazy.n
 check "nvim starts without messages"       '[ -z "$(zsh -c "nvim --headless +qa" 2>&1)" ]'
 check "own skills linked for Claude"       '[ -L ~/.claude/skills/coding/SKILL.md ]'
 check "third-party skills installed"       '[ -e ~/.claude/skills/tdd/SKILL.md ]'
-check "claude settings.json is a file"     '[ -f ~/.claude/settings.json ] && [ ! -L ~/.claude/settings.json ]'
+check "ported skills linked for Claude"   '[ -L ~/.claude/skills/retro/SKILL.md ]'
+check "gem reads the repo gemrc"           'zsh -c "gem env" | grep -q "concurrent_downloads"'
+check "psql reads the repo psqlrc"         '[ "$(readlink ~/.psqlrc)" = "$HOME/.dotfiles/psql/psqlrc" ]'
+check "ctags accepts the repo options"     '(cd "$(mktemp -d)" && printf "class Foo::Bar\nend\n" > a.rb && [ -z "$(ctags -R . 2>&1)" ] && grep -q "Foo::Bar" tags)'
+check "pgcli installed"                    'command -v pgcli'
+check "gh-dash installed"                  'zsh -c "gh extension list" | grep -q gh-dash'
+check "claude settings.json is a file"    '[ -f ~/.claude/settings.json ] && [ ! -L ~/.claude/settings.json ]'
 check "checkout clean after bootstrap"     '[ -z "$(git -C ~/.dotfiles status --porcelain)" ]'
 exit $failed

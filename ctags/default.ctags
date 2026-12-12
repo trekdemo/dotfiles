@@ -1,0 +1,19 @@
+# universal-ctags options, read from ~/.config/ctags/*.ctags.
+# v1's ~/.ctags also defined Markdown, TypeScript and Go regex parsers for
+# exuberant ctags; universal-ctags has real parsers for all three, and refuses
+# to redefine them.
+
+# Namespaced Ruby classes/modules (class Foo::Bar) as one tag.
+--regex-Ruby=/(^|;)[ \t]*(class|module)[ \t]+([A-Z][[:alnum:]_]+(::[A-Z][[:alnum:]_]+)+)/\3/n,namespaced,namespaced classes and modules/
+
+--kinds-JavaScript=cm
+--fields=-s
+--languages=-HTML
+--exclude=*.min.js
+--exclude=jquery.*.js
+--exclude=jquery-*.js
+
+--exclude=.git
+--exclude=build
+--exclude=tmp
+--exclude=log

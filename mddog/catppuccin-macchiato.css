@@ -1,0 +1,51 @@
+/* Catppuccin Macchiato, matching the Rex dark theme.
+   Obsidian's type and layout come from the base; only the colors change. */
+:root {
+  --mddog-base: obsidian-dark;
+
+  /* The terminal chrome */
+  --mddog-bg: #24273a;
+  --mddog-fg: #b8c0e0;
+  --mddog-fg-muted: #a5adcb;
+  --mddog-fg-bright: #cad3f5;
+  --mddog-selection-bg: #363a4f;
+  --mddog-bar-bg: #1e2030;
+  --mddog-border: #494d64;
+  --mddog-skeleton: #363a4f;
+
+  /* The page */
+  --mddog-text: #cad3f5;
+  --mddog-text-muted: #a5adcb;
+  --mddog-heading: #cad3f5;
+  --mddog-link: #8aadf4;
+  --mddog-accent: #c6a0f6;
+  --mddog-code-bg: #1e2030;
+  --mddog-pre-bg: #1e2030;
+  --mddog-alt-bg: #1e2030;
+  --mddog-rule: #494d64;
+  --mddog-mark-bg: #4a4536;
+  --mddog-match-bg: #eed49f;
+  --mddog-match-current-bg: #f5a97f;
+  --mddog-match-fg: #181926;
+  --mddog-match-current-fg: #181926;
+  --mddog-text-selection: #5b6078;
+  --mddog-alert-note: #8aadf4;
+  --mddog-alert-tip: #a6da95;
+  --mddog-alert-important: #c6a0f6;
+  --mddog-alert-warning: #eed49f;
+  --mddog-alert-caution: #ed8796;
+  --mddog-diff-add-bg: #384248;
+  --mddog-diff-del-bg: #423548;
+  --mddog-button-bg: #363a4f;
+
+  /* Code */
+  --mddog-pl-comment: #939ab7;
+  --mddog-pl-keyword: #c6a0f6;
+  --mddog-pl-string: #a6da95;
+  --mddog-pl-constant: #f5a97f;
+  --mddog-pl-entity: #8aadf4;
+  --mddog-pl-inserted: #a6da95;
+  --mddog-pl-deleted: #ed8796;
+  --mddog-pl-variable: #8bd5ca;
+  --mddog-pl-tag: #8aadf4;
+}

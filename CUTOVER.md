@@ -14,8 +14,8 @@ repo (`~/projects/dotfiles/home/…`), mostly in gitignored paths:
 | `~/.agents`, `~/bin` | symlinks → v1 | `~/.agents` real dir (`AGENTS.md`, `skills/*` linked); `~/bin` → `~/.dotfiles/bin` |
 | `~/.zshrc`, `~/.zprofile` | symlinks → v1 | gone; `~/.zshenv` sets `ZDOTDIR=~/.config/zsh` |
 | `~/.gitconfig`, `~/.gitmessage`, `~/.gitattributes` | symlinks → v1 | gone; git reads `~/.config/git/*` (+ `~/.local/gitconfig` if you create one). **`~/.gitconfig` must go**, or git reads it after the XDG config and it overrides everything |
-| dropped home links (`.wezterm.lua`, `.tigrc`, `.aider.conf.yml`, `.tmux`) | symlinks → v1 | moved to the backup folder |
-| other v1 home links (`.gemrc`, `.pryrc`, `.psqlrc`, …) | symlinks → v1 | untouched until decided (they keep working) |
+| ported home links (`.gemrc`, `.psqlrc`, `.ctags`) | symlinks → v1 | moved to the backup folder; mise links `~/.config/gem/gemrc`, `~/.psqlrc`, `~/.config/ctags` |
+| dropped home links (`.wezterm.lua`, `.tigrc`, `.aider.conf.yml`, `.tmux`, `.pryrc`, `.railsrc`, `.httpie`, `.myclirc`, `.agignore`, `.lazydocker`, `.gitignore-global`, `.Brewfile*`) | symlinks → v1 | moved to the backup folder |
 
 **Approach.** Build the new real directories next to the old links from
 **APFS clones** (`cp -c`: instant, no extra disk). Swap them in with two `mv`s
@@ -24,12 +24,16 @@ so rollback means moving the links back.
 
 ## Before you start
 
-- [ ] Open questions answered: configs to port or drop, untracked skills
-      (commit-messages, method-review, …). Anything not in v2 and not in the
-      cloned `~/.claude` disappears from `~/.agents/skills`.
-- [ ] v2 committed (and pushed, if you want the README one-liner to work later).
-- [ ] Move the checkout to where the config expects it:
-      `mv ~/projects/dotfiles_v2 ~/.dotfiles && ln -s ~/.dotfiles ~/projects/dotfiles_v2`
+- [ ] v2 committed (and the `v2` branch pushed, if you want the README one-liner
+      to work later).
+- [ ] Move the checkout to where the config expects it. It is a worktree of
+      `~/projects/dotfiles`, so let git move it (a plain `mv` breaks the link
+      between the two):
+      `git -C ~/projects/dotfiles worktree move ~/projects/dotfiles_v2 ~/.dotfiles`
+- [ ] Let brew adopt Rex, which was installed by hand (same version as the
+      cask, so nothing is downloaded over it):
+      `brew install --cask --adopt rex-app`
+      Otherwise the packages step fails on "already an App at /Applications/Rex.app".
 - [ ] **Quit Claude Code** (every session: it writes to `~/.claude` all the time),
       run `colima stop`, and quit Raycast and openlogi. Do the rest from a plain terminal
       (e.g. Terminal.app).
@@ -48,6 +52,7 @@ mkdir ~/.config.new
 for e in "$V1"/.config/* "$V1"/.config/.[!.]*; do
   case "${e##*/}" in
     nvim|zsh|git|lazygit|gh|ghostty|bat|yazi|rex|openlogi|starship.toml|mise|.DS_Store) ;;  # managed
+    kitty|lazydocker|gh-dash|pgcli|mddog) ;;                                               # managed
     helix|herdr|herdr-app|opencode|glow|nnn|posting|backgrounds) ;;                       # dropped
     *) cp -Rpc "$e" ~/.config.new/ ;;
   esac
@@ -70,7 +75,9 @@ find ~/.claude.new/skills -maxdepth 1 -type l -exec mv {} "$B/claude-managed/" \
 mv ~/.config "$B/config.link"  && mv ~/.config.new ~/.config
 mv ~/.claude "$B/claude.link"  && mv ~/.claude.new ~/.claude
 mv ~/.agents ~/bin ~/.zshrc ~/.zprofile ~/.gitconfig ~/.gitmessage ~/.gitattributes "$B/"
-mv ~/.wezterm.lua ~/.tigrc ~/.aider.conf.yml ~/.tmux "$B/"            # dropped
+mv ~/.gemrc ~/.psqlrc ~/.ctags "$B/"                                  # ported
+mv ~/.wezterm.lua ~/.tigrc ~/.aider.conf.yml ~/.tmux ~/.pryrc ~/.railsrc ~/.httpie \
+   ~/.myclirc ~/.agignore ~/.lazydocker ~/.gitignore-global ~/.Brewfile ~/.Brewfile.lock.json "$B/"  # dropped
 
 # 4. Preview, then apply.
 mise bootstrap --dry-run
@@ -82,8 +89,9 @@ mise bootstrap --dry-run
   `~/.claude/settings.json` should be unchanged, because the repo copy was taken
   from it. If it shows as differing, Claude changed it since: run
   `mise dot add ~/.claude/settings.json` to keep that version.
-- **packages:** brew installs `pi-coding-agent` and `universal-ctags` (plus
-  dependencies); the rest are already there. Dropped casks (calibre, utm) and
+- **packages:** brew installs `pi-coding-agent`, `universal-ctags` and `pgcli`
+  (plus dependencies); `rex-app` shows as installed if you adopted it. The rest
+  are already there. Dropped casks (calibre, utm) and
   brew opencode/herdr aren't uninstalled. `mise bootstrap packages prune`
   lists and removes what no config declares, so read its list first.
   If the dry-run says a tap cask (`xykong/tap/flux-markdown`) "requires Ruby 3",
@@ -91,7 +99,7 @@ mise bootstrap --dry-run
   first. A real apply installs Ruby itself.
 - **login shell:** "already set to /bin/zsh". **tools:** already installed,
   or minor version bumps.
-- **task:** prints the `nvim`, `npx skills` and `rex skill setup` commands.
+- **task:** prints the `nvim`, `gh extension`, `npx skills` and `rex skill setup` commands.
 
 ```sh
 # 5. Apply.
@@ -115,6 +123,8 @@ echo $ZDOTDIR                        # ~/.config/zsh
 git config --show-origin user.email  # ~/.config/git/config
 git config --show-origin commit.gpgsign   # ~/.config/git/os → true
 readlink ~/.config/nvim              # ~/.dotfiles/nvim
+gem env | grep concurrent           # gemrc from ~/.config/gem
+git -C ~/.dotfiles worktree list    # ~/projects/dotfiles and ~/.dotfiles [v2]
 mise dot status                      # all applied
 colima start && docker ps
 ```
@@ -133,7 +143,9 @@ mv ~/.config ~/.config.v2 && mv "$B/config.link" ~/.config
 mv ~/.claude ~/.claude.v2 && mv "$B/claude.link" ~/.claude
 rm ~/.zshenv ~/bin ~/.agents 2>/dev/null; rm -rf ~/.agents
 mv "$B"/.agents "$B"/bin "$B"/.zshrc "$B"/.zprofile "$B"/.gitconfig "$B"/.gitmessage "$B"/.gitattributes ~/
-mv "$B"/.wezterm.lua "$B"/.tigrc "$B"/.aider.conf.yml "$B"/.tmux ~/
+rm -f ~/.psqlrc; mv "$B"/.gemrc "$B"/.psqlrc "$B"/.ctags ~/
+mv "$B"/.wezterm.lua "$B"/.tigrc "$B"/.aider.conf.yml "$B"/.tmux "$B"/.pryrc "$B"/.railsrc "$B"/.httpie \
+   "$B"/.myclirc "$B"/.agignore "$B"/.lazydocker "$B"/.gitignore-global "$B"/.Brewfile "$B"/.Brewfile.lock.json ~/
 ```
 
 - **Anything written after the cut-over** (new Claude sessions, colima
@@ -149,4 +161,7 @@ mv "$B"/.wezterm.lua "$B"/.tigrc "$B"/.aider.conf.yml "$B"/.tmux ~/
 - The gitignored runtime state in v1 (`home/.config/colima` etc.) is now a
   stale duplicate. Clean it with `git -C ~/projects/dotfiles clean -ndX` (and
   read that list before running it with `-f`).
-- Archive the v1 repo.
+- **Keep `~/projects/dotfiles`.** Its `.git` holds the `v2` branch that
+  `~/.dotfiles` is a worktree of. Once nothing links into `home/` any more,
+  you can make `v2` the default branch on GitHub and delete the old branches,
+  or clone v2 standalone into `~/.dotfiles` and then remove the v1 checkout.

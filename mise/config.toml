@@ -64,8 +64,16 @@ bats = "latest"
 "~/.config/bat" = "~/.dotfiles/bat"
 "~/.config/yazi" = "~/.dotfiles/yazi"
 "~/.config/rex" = "~/.dotfiles/rex"
+"~/.config/kitty" = "~/.dotfiles/kitty"
+"~/.config/lazydocker" = "~/.dotfiles/lazydocker"
+"~/.config/gh-dash" = "~/.dotfiles/gh-dash"
+"~/.config/pgcli" = "~/.dotfiles/pgcli"
+"~/.config/ctags" = "~/.dotfiles/ctags" # universal-ctags reads ~/.config/ctags/*.ctags
 "~/.config/starship.toml" = "~/.dotfiles/starship.toml"
 "~/bin" = "~/.dotfiles/bin"
+# Single files: RubyGems keeps credentials next to gemrc, and psql has no XDG path.
+"~/.config/gem/gemrc" = "~/.dotfiles/gem/gemrc"
+"~/.psqlrc" = "~/.dotfiles/psql/psqlrc"
 # File by file, so config.<os>.toml can add ~/.config/git/os (see git/config).
 "~/.config/git" = { source = "~/.dotfiles/git", mode = "symlink-each", exclude = ["macos", "linux"] }
 
@@ -99,6 +107,7 @@ entr = "latest"
 htop = "latest"
 rsync = "latest"
 httpie = "latest"
+pgcli = "latest"
 ctags = { names = { brew = "universal-ctags", apt = "universal-ctags", dnf = "ctags", pacman = "ctags" } }
 
 [bootstrap.repos]
@@ -111,10 +120,12 @@ ctags = { names = { brew = "universal-ctags", apt = "universal-ctags", dnf = "ct
 login_shell = "zsh"
 
 [tasks.bootstrap]
-description = "Install missing Neovim plugins and install third-party agent skills"
+description = "Install missing Neovim plugins, gh extensions and third-party agent skills"
 run = [
   # tree-sitter-manager builds parsers async at startup; +qa would cut the slow ones off.
   "nvim --headless '+Lazy! install' '+TSInstallSync sql vim' +qa",
+  # gh needs a login to install extensions; on a fresh machine this waits for `gh auth login`.
+  "gh extension list 2>/dev/null | grep -q dlvhdr/gh-dash || gh extension install dlvhdr/gh-dash || echo 'gh-dash skipped: run gh auth login, then mise bootstrap again'",
   # `skills add` silently skips names the repo no longer has; check its summary.
   "npx -y skills add mattpocock/skills --skill grill-me --skill handoff --skill tdd --skill improve-codebase-architecture -g -a claude-code -y",
   "if command -v rex >/dev/null; then rex skill setup; fi",

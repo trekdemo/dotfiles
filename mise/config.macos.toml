@@ -1,6 +1,7 @@
 [dotfiles]
 "~/.config/git/os" = "~/.dotfiles/git/macos"
 "~/.config/openlogi" = "~/.dotfiles/openlogi"
+"~/.config/mddog" = "~/.dotfiles/mddog"
 
 [bootstrap.hooks.pre-packages]
 description = "install Homebrew if missing"
@@ -17,6 +18,7 @@ run = '[ -x /opt/homebrew/bin/brew ] || NONINTERACTIVE=1 /bin/bash -c "$(curl -f
 "brew-cask:ghostty" = "latest"
 "brew-cask:kitty" = "latest"
 "brew-cask:raycast" = "latest"
+"brew-cask:rex-app" = "latest"
 "brew-cask:font-victor-mono-nerd-font" = "latest"
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 "brew-cask:neovide-app" = "latest"

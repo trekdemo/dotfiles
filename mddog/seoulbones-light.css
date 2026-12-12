@@ -1,0 +1,51 @@
+/* Seoulbones light (zenbones.nvim), matching the Rex light theme.
+   Obsidian's type and layout come from the base; only the colors change. */
+:root {
+  --mddog-base: obsidian-light;
+
+  /* The terminal chrome */
+  --mddog-bg: #e2e2e2;
+  --mddog-fg: #555555;
+  --mddog-fg-muted: #777777;
+  --mddog-fg-bright: #353535;
+  --mddog-selection-bg: #cccccc;
+  --mddog-bar-bg: #d6d6d6;
+  --mddog-border: #c4c4c4;
+  --mddog-skeleton: #d4d4d4;
+
+  /* The page */
+  --mddog-text: #555555;
+  --mddog-text-muted: #777777;
+  --mddog-heading: #353535;
+  --mddog-link: #006f89;
+  --mddog-accent: #0084a3;
+  --mddog-code-bg: #d6d6d6;
+  --mddog-pre-bg: #d9d9d9;
+  --mddog-alt-bg: #d9d9d9;
+  --mddog-rule: #c4c4c4;
+  --mddog-mark-bg: #e8cfa8;
+  --mddog-match-bg: #e8cfa8;
+  --mddog-match-current-bg: #c48562;
+  --mddog-match-fg: #353535;
+  --mddog-match-current-fg: #e2e2e2;
+  --mddog-text-selection: #b9d2da;
+  --mddog-alert-note: #006f89;
+  --mddog-alert-tip: #487249;
+  --mddog-alert-important: #7f4c7e;
+  --mddog-alert-warning: #a76b48;
+  --mddog-alert-caution: #be3c6d;
+  --mddog-diff-add-bg: #cfdccf;
+  --mddog-diff-del-bg: #ebd0d8;
+  --mddog-button-bg: #d6d6d6;
+
+  /* Code */
+  --mddog-pl-comment: #8e8a8b;
+  --mddog-pl-keyword: #7f4c7e;
+  --mddog-pl-string: #487249;
+  --mddog-pl-constant: #a76b48;
+  --mddog-pl-entity: #006f89;
+  --mddog-pl-inserted: #487249;
+  --mddog-pl-deleted: #be3c6d;
+  --mddog-pl-variable: #006f70;
+  --mddog-pl-tag: #be3c6d;
+}

@@ -10,6 +10,10 @@
 /nvim/lazy-lock.json
 /nvim/.netrwhist
 /nvim/spell/*.add.spl
+/pgcli/log
+/pgcli/history
+/lazydocker/state.yml
+/kitty/*.bak
 # openlogi keeps locks, sockets and backups next to its config
 /openlogi/*
 !/openlogi/config.toml

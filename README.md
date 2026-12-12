@@ -1,10 +1,12 @@
 # dotfiles
 
 ```sh
-curl https://mise.run | sh && ~/.local/bin/mise bootstrap --from https://github.com/trekdemo/dotfiles_v2.git --from-dir ~/.dotfiles --config-dir mise
+curl https://mise.run | sh && ~/.local/bin/mise bootstrap --from 'https://github.com/trekdemo/dotfiles.git?ref=v2' --from-dir ~/.dotfiles --config-dir mise
 ```
 
 Then open a new terminal. Notes:
+
+- **Branch:** v2 lives on the `v2` branch of the old dotfiles repo, hence `?ref=v2`.
 
 - **Fresh Mac without git:** run `~/.local/bin/mise bootstrap macos command-line-tools apply` first.
 - **Linux:** needs `sudo` for packages.
@@ -27,7 +29,10 @@ mise/         config.toml         tools, dotfiles, packages, repos, login shell,
               miserc.toml         auto_env = true: loads config.<os>.toml on that OS
 zsh/          ZDOTDIR; ~/.zshenv (written by mise) points zsh here
 git/          config; macos / linux, included as ~/.config/git/os
-nvim/ lazygit/ gh/ ghostty/ bat/ yazi/ rex/ openlogi/ starship.toml
+nvim/ lazygit/ gh/ gh-dash/ ghostty/ kitty/ bat/ yazi/ rex/ lazydocker/ pgcli/ ctags/
+openlogi/ mddog/ starship.toml   (openlogi, mddog: macOS only)
+gem/ psql/    single files: ~/.config/gem/gemrc, ~/.psqlrc
+rails-templates/  not linked; `rails new app -m ~/.dotfiles/rails-templates/<file>.rb`
 agents/       AGENTS.md and skills/, shared by every agent (~/.agents, ~/.claude)
   claude/     Claude Code's agents/, commands/, hooks/, settings.json
 bin/          ~/bin
@@ -46,12 +51,12 @@ task are the exception: they run every time, so they are idempotent.
 | # | Phase | What this repo declares |
 |---|---|---|
 | 1 | `pre-packages` hook | macOS: install Homebrew if it's missing |
-| 2 | **packages** | macOS: brew formulae and casks. Linux: zsh, ruby build deps. Both: git, entr, htop, rsync, httpie, ctags |
+| 2 | **packages** | macOS: brew formulae and casks. Linux: zsh, ruby build deps. Both: git, entr, htop, rsync, httpie, pgcli, ctags |
 | 3 | **repos** | clone `zsh-abbr` to `~/.local/share/zsh-abbr` |
 | 4 | **dotfiles** | the `[dotfiles]` links, `~/.zshenv`, `~/.claude/settings.json` (a copy) |
 | 5 | **user** | login shell: zsh |
 | 6 | **tools** | everything in `[tools]`: languages, CLIs, language servers |
-| 7 | **task** | `[tasks.bootstrap]`: install Neovim plugins and tree-sitter parsers, `npx skills add` third-party skills, `rex skill setup` |
+| 7 | **task** | `[tasks.bootstrap]`: install Neovim plugins and tree-sitter parsers, the `gh dash` extension (needs `gh auth login`), `npx skills add` third-party skills, `rex skill setup` |
 
 Unused phases (services, macOS defaults, systemd, …) are skipped. Hooks run in
 mise's own environment *without* `[tools]` on PATH, so anything that needs a
