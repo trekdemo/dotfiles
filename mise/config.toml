@@ -108,7 +108,7 @@ htop = "latest"
 rsync = "latest"
 httpie = "latest"
 pgcli = "latest"
-ctags = { names = { brew = "universal-ctags", apt = "universal-ctags", dnf = "ctags", pacman = "ctags" } }
+universal-ctags = { names = { dnf = "ctags", pacman = "ctags" } }
 
 [bootstrap.repos]
 "~/.local/share/zsh-abbr" = { url = "https://github.com/olets/zsh-abbr.git", ref = "main", submodules = true }
