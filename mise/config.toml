@@ -91,7 +91,7 @@ source "$ZDOTDIR/.zshenv"
 # A real file, not a link: Claude Code saves it by rename, which would replace
 # a symlink. When Claude changes it, `mise dot diff` shows the change and apply
 # refuses to overwrite it; `mise dot add ~/.claude/settings.json` keeps it.
-"~/.claude/settings.json" = { source = "~/.dotfiles/agents/claude/settings.json", mode = "copy" }
+# "~/.claude/settings.json" = { source = "~/.dotfiles/agents/claude/settings.json", mode = "copy" }
 
 [bootstrap.packages]
 # What mise's [tools] can't install. Unprefixed: brew on macOS, the distro's
