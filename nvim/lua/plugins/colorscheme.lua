@@ -15,7 +15,11 @@ return {
       end
 
       -- Set background and colorscheme based on macOS mode
-      vim.o.background = get_macos_appearance()
+      if vim.fn.has("macunix") == 1 then
+        vim.o.background = get_macos_appearance()
+      else
+        vim.o.background = 'dark'
+      end
 
       -- Example: change colorscheme to match
       if vim.o.background == 'dark' then
