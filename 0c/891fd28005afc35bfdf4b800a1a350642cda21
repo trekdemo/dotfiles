@@ -1,0 +1,14 @@
+nvim/lua/plugins/colorscheme.lua
+  h_b3ef8339a04ffa 18-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0c891fd28005afc35bfdf4b800a1a350642cda21",
+  "prompts": {},
+  "humans": {
+    "h_b3ef8339a04ffa": {
+      "author": "Gergő Sulymosi <gergo.sulymosi@gmail.com>"
+    }
+  }
+}
