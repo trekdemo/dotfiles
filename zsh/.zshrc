@@ -31,7 +31,7 @@
 
 setopt SHARE_HISTORY             # Share history between all sessions.
 
-export BROWSER=open
+[[ $OSTYPE == darwin* ]] && export BROWSER=open
 export TZ="/usr/share/zoneinfo/Europe/Amsterdam"
 export LANG="en_US.utf-8"
 export LC_ALL="en_US.utf-8"
